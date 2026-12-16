@@ -43,9 +43,27 @@ return {
   },
   {
     "vyfor/cord.nvim",
-    build = ":Cord update", -- This will download the necessary server component
-    event = "VeryLazy", -- Load it after startup
-    -- opts = {} -- You can add configuration options here if you want
+    build = ":Cord update",
+    event = "VeryLazy",
+    opts = {
+      -- idle = {
+      --   details = function(opts)
+      --     return "Taking a break from " .. opts.workspace
+      --   end,
+      --   state = "Be right back",
+      --   tooltip = "😴",
+      -- },
+      idle = {
+        show_status = false,
+      },
+      assets = {
+        fyzenor = {
+          name = "Fyzenor",
+          tooltip = "Fyzenor",
+          type = "file_browser",
+        },
+      },
+    },
   },
   {
     "karb94/neoscroll.nvim",
@@ -56,7 +74,7 @@ return {
         easing_function = "quintic",
         hide_cursor = true,
         stop_eof = true,
-        respect_scrolloff = false,
+        respect_scrolloff = true,
         cursor_scrolls_alone = true,
       })
     end,
@@ -243,33 +261,33 @@ return {
     end,
   },
 
-  {
-    "mikavilpas/yazi.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" },
-
-    cmd = { "Yazi" },
-    keys = {
-      { "<leader>-", "<cmd>Yazi<cr>", desc = "Yazi (Current File)" },
-      { "<leader>cw", "<cmd>Yazi cwd<cr>", desc = "Yazi (Working Dir)" },
-      { "<c-up>", "<cmd>Yazi toggle<cr>", desc = "Resume Yazi" },
-    },
-
-    opts = {
-      open_for_directories = false,
-      highlight_hovered_buffers_in_same_window = true,
-      keymaps = {
-        show_help = "<f1>",
-      },
-
-      floating_window_scaling_factor = 0.8,
-      yazi_floating_window_winblend = 0, -- 0 = Solid (Better for images)
-    },
-
-    init = function()
-      vim.g.loaded_netrw = 1
-      vim.g.loaded_netrwPlugin = 1
-    end,
-  },
+  -- {
+  --   "mikavilpas/yazi.nvim",
+  --   dependencies = { "nvim-lua/plenary.nvim" },
+  --
+  --   cmd = { "Yazi" },
+  --   keys = {
+  --     { "<leader>-", "<cmd>Yazi<cr>", desc = "Yazi (Current File)" },
+  --     { "<leader>cw", "<cmd>Yazi cwd<cr>", desc = "Yazi (Working Dir)" },
+  --     { "<c-up>", "<cmd>Yazi toggle<cr>", desc = "Resume Yazi" },
+  --   },
+  --
+  --   opts = {
+  --     open_for_directories = false,
+  --     highlight_hovered_buffers_in_same_window = true,
+  --     keymaps = {
+  --       show_help = "<f1>",
+  --     },
+  --
+  --     floating_window_scaling_factor = 0.8,
+  --     yazi_floating_window_winblend = 0, -- 0 = Solid (Better for images)
+  --   },
+  --
+  --   init = function()
+  --     vim.g.loaded_netrw = 1
+  --     vim.g.loaded_netrwPlugin = 1
+  --   end,
+  -- },
 
   {
     "folke/flash.nvim",
@@ -341,10 +359,15 @@ return {
     event = "VeryLazy",
 
     opts = {
+      smear_between_buffers = true,
+      smear_between_neighbor_lines = true,
+      scroll_buffer_space = true,
+
       cursor_color = "#fabd2f",
       stiffness = 0.4,
       trailing_stiffness = 0.15,
       trailing_exponent = 0.1,
+      matrix_pixel_threshold = 0.5,
       distance_stop_animating = 0.1,
       gamma = 0.8,
 
@@ -572,5 +595,23 @@ return {
     config = function()
       require("tiny-glimmer").setup()
     end,
+  },
+  {
+    "Bimbok/fyzenor",
+    branch = "beta",
+    cmd = { "Fyzenor", "FyzenorToggle", "FyzenorCwd" },
+    keys = {
+      { "<leader>-", "<cmd>Fyzenor<cr>", desc = "Open Fyzenor at current file" },
+      { "<leader>cw", "<cmd>FyzenorCwd<cr>", desc = "Open Fyzenor in CWD" },
+    },
+    opts = {
+      -- Hijack netrw when opening directories (e.g. `nvim .`)
+      open_for_directories = true,
+      -- Sync Neovim CWD on exit
+      change_neovim_cwd_on_close = false,
+      -- Floating window scaling factor (0.1 to 1.0)
+      floating_window_scaling_factor = 0.9,
+      border = "rounded",
+    },
   },
 }
