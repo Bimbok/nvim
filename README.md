@@ -1,179 +1,169 @@
-# Sunset LazyVim NVIM
+<div align="center">
 
-An aggressively optimized [LazyVim](https://github.com/LazyVim/LazyVim) setup built for speed, a polished transparent Gruvbox UI, and a loaded developer workflow without turning the config into a mess.
+# Matugen LazyVim
 
-Current startup shown in the latest dashboard screenshot: `24.86ms` with only `4/66` plugins loaded at launch.
+**A wallpaper-adaptive, transparent [LazyVim](https://github.com/LazyVim/LazyVim) configuration powered by [Matugen](https://github.com/InioX/matugen), dynamic `SIGUSR1` hot-reloading, Monaspace typography, and lazy-loaded developer tooling.**
 
-This is no longer a basic LazyVim fork. It is a faster, cleaner, better-layered setup with a custom UI, stronger lazy-loading, richer tooling, and a much more complete editing experience.
+[![Neovim](https://img.shields.io/badge/Neovim-0.13-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://neovim.io)
+[![Startup](https://img.shields.io/badge/Startup-24.18ms-bece7f?style=for-the-badge&logo=speedtest&logoColor=1a1110)](https://github.com/folke/lazy.nvim)
+[![Loaded on Start](https://img.shields.io/badge/Loaded_on_Start-4%2F65-a9c7ff?style=for-the-badge)](https://github.com/folke/lazy.nvim)
+[![Theme](https://img.shields.io/badge/Theme-Matugen_Dynamic-ffb4ab?style=for-the-badge)](https://github.com/InioX/matugen-themes)
+[![Base](https://img.shields.io/badge/Base-LazyVim-cba6f7?style=for-the-badge)](https://github.com/LazyVim/LazyVim)
+[![License](https://img.shields.io/badge/License-Apache_2.0-faba72?style=for-the-badge)](./LICENSE)
 
-<p align="center">
-  <img width="1400" alt="Dashboard" src="./Sample/2026-04-24-130352_hyprshot.png" />
-  <img width="1400" alt="Editor" src="./Sample/2026-04-24-125609_hyprshot.png" />
-</p>
+<br />
 
-![Neovim](https://img.shields.io/badge/Neovim-0.10%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white)
-![Startup](https://img.shields.io/badge/Startup-24.86ms-ff9e64?style=for-the-badge&logo=speedtest&logoColor=white)
-![Plugins at Launch](https://img.shields.io/badge/Loaded_on_Start-4%2F66-cba6f7?style=for-the-badge)
-![LazyVim](https://img.shields.io/badge/Base-LazyVim-6C63FF?style=for-the-badge)
-![lazy.nvim](https://img.shields.io/badge/Plugin_Manager-lazy.nvim-2E7DE9?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Apache_2.0-success?style=for-the-badge)
+<img width="1200" alt="Editor" src="./Sample/editor.png" />
 
-## Why This Config Hits Hard
+<br /><br />
 
-This config keeps LazyVim as the foundation and extends it with:
+<img width="1200" alt="Dashboard" src="./Sample/dashboard.png" />
 
-- a transparent `gruvbox` theme with custom highlight overrides
-- polished UI components through `lualine`, `bufferline`, `noice`, `snacks`, and `neoscroll`
-- `telescope` and `yazi` for fast file and project navigation
-- `blink.cmp` completion and LazyVim LSP extras for TypeScript, JSON, Python, Go, Java, and Clangd
-- Treesitter-based highlighting plus context, rainbow delimiters, markdown rendering, CSV viewing, and inline image support
-- floating terminal workflows through `toggleterm`, including custom file-run and git helper commands
+<br />
 
-What that means in practice:
+*`24.18ms` startup with `4/65` plugins loaded at launch — styled dynamically from the active desktop wallpaper.*
 
-- boots in about `24ms` instead of feeling like a full IDE
-- loads only what is needed at startup and defers the rest
-- keeps the UI sharp without dragging the editor down
-- covers coding, writing, git work, markdown, CSV, media, and terminal workflows in one setup
-- stays modular enough to keep extending without turning maintenance into pain
+---
 
-## Feature Set
+## Highlights
 
-### UI and workflow
+| Area | What's Inside |
+| :--- | :--- |
+| **Dynamic Theming** | Native Lua `colors/matugen.lua` + `lua/lualine/themes/matugen.lua` with live `SIGUSR1` hot-reloading |
+| **Transparent Glass UI** | Translucent floats, `bufferline` (`thin`), `lualine` pills, `noice`, `blink.cmp`, and `telescope` |
+| **Typography** | Tuned for Kitty with `Monaspace` (`MonaspiceNe` code + `MonaspiceRn` cursive italics) |
+| **Navigation** | [`fyzenor`](https://github.com/Bimbok/fyzenor) file manager, `telescope` (`fzf-native`), `flash.nvim`, `reach.nvim` |
+| **Completion & LSP** | `blink.cmp` (ghost text, signature help, auto-brackets) + Treesitter (`main`) + LazyVim lang extras |
+| **Workflow & Media** | `toggleterm` runner (`<leader>cL`), `bimagic` git wizard, `render-markdown`, `mdmath`, `csvview`, `image.nvim` |
 
-- `24.86ms` startup in the current dashboard capture
-- only `4/66` plugins loaded on startup in the current dashboard capture
-- Transparent Gruvbox with custom floating-window, dashboard, completion, and bufferline styling
-- Snacks dashboard with a custom `BIMBOK` header
-- Rounded floating windows across Noice, completion docs, hover, and terminal popups
-- Bufferline, lualine, git blame, marks, flash navigation, reach buffer switching, and undo tree access
-- Smooth scrolling with `neoscroll`
-- Cursor motion effects with `smear-cursor.nvim`
-- Stronger movement discipline with `hardtime.nvim`
-- Better visual structure with Snacks indent guides and Treesitter context
-- Auto-save enabled on common editing events
+---
 
-### Editing and language support
+## Matugen & Live Theme Reloading
 
-- `blink.cmp` with rounded menus, ghost text, auto brackets, and signature help
-- LSP support layered on top of LazyVim with extras for TypeScript, JSON, Python, Go, Java, and Clangd
-- Manual formatting through `conform.nvim`
-- Tailwind, CSS, and color previews with `nvim-colorizer.lua`
-- Color picking with `ccc.nvim`
-- Treesitter parsers preconfigured for Lua, C, C++, ASM, HTML, JavaScript, TypeScript, TSX, Python, Java, JSON, Markdown, YAML, XML, and more
-- Conform formatters for Lua, C/C++, Python, shell, JavaScript, TypeScript, JSON, CSS, HTML, and Markdown
-- Rendered Markdown, math support for Markdown/Org, CSV spreadsheet-style viewing, and rainbow CSV colors
-- Snippet support through the local `snippets/` directory
+Instead of a static colorscheme, Matugen writes `colors/matugen.lua` using the [InioX/matugen-themes](https://github.com/InioX/matugen-themes) native Lua workflow with HSL vivid tuning and transparent UI overrides. Whenever your wallpaper changes, `pkill -SIGUSR1 nvim` triggers the `MatugenReload` autocmd in `lua/config/autocmds.lua` to reload `colorscheme matugen`, refresh `lualine`, and sync `smear-cursor` live without restarting Neovim.
 
-### Terminal and tooling
+</div>
 
-- Floating terminal on `<C-\\>` or `<leader>'`
-- Run-current-file command on `<leader>cL` for `c`, `cpp`, `py`, `js`, `java`, `sh`, `go`, `asm`, and `rs`
-- Yazi file manager integration inside Neovim
-- Clipboard image pasting with `img-clip.nvim`
-- `image.nvim` configured for the Kitty backend
-- Discord presence through `cord.nvim`
-- Git graph visualization with `gitgraph.nvim`
-- Custom floating `bimagic` launcher for git workflow
-- Built-in session recovery entry on the dashboard through Snacks and LazyVim session support
+```toml
+# ~/.config/matugen/config.toml (paired with [config.custom_colors])
+[templates.neovim]
+input_path = '~/.config/matugen/templates/nvim-matugen.lua'
+output_path = '~/.config/nvim/colors/matugen.lua'
+post_hook = 'pkill -SIGUSR1 nvim || true'
+```
 
-## Plugin Structure
+<div align="center">
 
-The config is split into small modules instead of one large file:
+---
+
+## Feature Breakdown
+
+### UI & Motion
+
+`snacks.nvim` (`BIMBOK` dashboard, indent & scope guides, notifier, zen `<leader>z`, zoom `<leader>Z`) • `lualine.nvim` (custom `matugen` theme, rounded mode/clock pills) • `bufferline.nvim` (transparent `thin` tabs with LSP diagnostics) • `noice.nvim` • `neoscroll.nvim` • `smear-cursor.nvim` • `tiny-glimmer.nvim` • `hardtime.nvim` • `auto-save.nvim` • `nvim-treesitter-context` • `rainbow-delimiters.nvim`
+
+### Editing, Languages & Media
+
+`blink.cmp` • `nvim-treesitter` (`main` branch, 30 parsers) • `nvim-lspconfig` (`lua_ls`, `bashls`, `fish_lsp`) • `conform.nvim` (manual format via `<leader>jf`) • `nvim-colorizer.lua` • `ccc.nvim` (`<leader>cp`) • `render-markdown.nvim` (`<leader>mt`) • `mdmath.nvim` • `csvview.nvim` & `rainbow_csv` • `image.nvim` (Kitty backend) • `img-clip.nvim` (`<leader>ip`) • `gitsigns.nvim` (inline blame) • `gitgraph.nvim` (`<leader>gl`) • `undotree` (`<leader>uu`) • `cord.nvim` • local `snippets/`
+
+### Enabled LazyVim Extras & Imports
+
+| Source | Modules |
+| :--- | :--- |
+| `lazyvim.json` | `lang.clangd`, `lang.git`, `lang.go`, `lang.java`, `lang.markdown`, `lang.toml`, `util.dot` |
+| `lua/config/lazy.lua` | `lang.typescript`, `lang.json`, `formatting.prettier`, `linting.eslint`, `lang.python` |
+
+---
+
+## Project Structure
+
+</div>
 
 ```text
-init.lua
-lua/config/
-lua/plugins/
+~/.config/nvim
+├── init.lua                        # Bootstraps lazy.nvim and LazyVim
+├── lazyvim.json                    # Enabled LazyVim extras
+├── colors/
+│   └── matugen.lua                 # Generated Matugen colorscheme (SIGUSR1 hot-reloaded)
+├── lua/
+│   ├── config/
+│   │   ├── autocmds.lua            # Matugen SIGUSR1 reload & package.json auto-install
+│   │   ├── keymaps.lua             # RunCurrentFile (<leader>cL) for C/C++/Py/JS/Java/Go/Rust/ASM/Sh
+│   │   ├── lazy.lua                # Plugin manager & language imports
+│   │   └── options.lua             # Scrolloff, smoothscroll, clean fillchars, clipboard
+│   ├── lualine/themes/
+│   │   └── matugen.lua             # Dynamic Lualine theme synced to _G.matugen_palette
+│   └── plugins/
+│       ├── bimagic.lua             # Floating Bimagic Git Wizard (<leader>gm)
+│       ├── blink.lua               # blink.cmp completion & signature windows
+│       ├── bufferline.lua          # Transparent thin BufferLine setup
+│       ├── colorscheme.lua         # Active Matugen loader (+ commented Gruvbox/Everforest backups)
+│       ├── image.lua               # image.nvim (Kitty) & img-clip.nvim
+│       ├── lsp_config.lua          # render-markdown, mdmath, csvview, rainbow_csv, lspconfig
+│       ├── lualine.lua             # Pill-styled transparent statusline
+│       ├── telescope.lua           # Telescope + fzf-native dropdown pickers
+│       ├── treesitter.lua          # nvim-treesitter (main) parser & highlight config
+│       └── ui.lua                  # Snacks, Noice, ToggleTerm, Fyzenor, Flash, Conform, etc.
+└── snippets/
+    └── cpp.json                    # Custom C++ snippets
 ```
 
-Main entry points:
+<div align="center">
 
-- `lua/config/lazy.lua`: Lazy.nvim bootstrap and LazyVim imports
-- `lua/config/options.lua`: editor options
-- `lua/config/keymaps.lua`: custom keymaps and run-current-file workflow
-- `lua/config/autocmds.lua`: custom autocommands
-- `lua/plugins/*.lua`: plugin overrides and additional plugins
-
-## Enabled Imports and Extras
-
-Configured through `lua/config/lazy.lua` and `lazyvim.json`:
-
-- LazyVim extras for Copilot, Clangd, Go, Java, and DOT utilities
-- LazyVim imports for TypeScript, JSON, Python, Prettier, and ESLint
-
-## Optimization Notes
-
-This setup is tuned to stay fast without stripping away useful features:
-
-- plugin loading is pushed onto `VeryLazy`, `LazyFile`, filetype, command, and key-triggered events where possible
-- only a minimal slice of the plugin set is loaded on startup
-- several built-in runtime plugins are disabled in `lua/config/lazy.lua`
-- UI polish is kept, but expensive features are still mostly lazy-loaded
-- the config stays split across focused modules so optimization work remains maintainable
-
-## Requirements
-
-Required:
-
-- Neovim `0.10+`
-- `git`
-- a Nerd Font
-- `ripgrep`
-
-Recommended for the full experience:
-
-- `fd` for file searching
-- `gcc` or `clang`
-- `make` for native Telescope FZF builds
-- `yazi`
-- `kitty` if you want inline image rendering through `image.nvim`
-- `wl-clipboard`, `xclip`, or an equivalent clipboard tool for image paste workflows
-- language tools such as `node`, `python3`, `go`, `rustc`, `nasm`, `java`, `clang-format`, `black`, `isort`, `prettier`, and `shfmt` if you use the related mappings and formatters
-
-## Installation
-
-```bash
-mv ~/.config/nvim ~/.config/nvim.bak
-git clone https://github.com/Bimbok/nvim ~/.config/nvim
-nvim
-```
-
-On first launch, `lazy.nvim` installs the plugin set automatically.
+---
 
 ## Key Mappings
 
-Common custom mappings in this config:
+| Key | Action | Plugin / Module |
+| :--- | :--- | :--- |
+| `<leader>ff` / `<leader>fg` | Find files / Live grep | `telescope.nvim` |
+| `<leader>fb` / `<leader>fr` | Open buffers / Recent files | `telescope.nvim` |
+| `<leader>-` / `<leader>cw` | Open Fyzenor (current file / CWD) | `fyzenor` |
+| `<leader>rb` / `<leader>rm` | Switch buffers / Jump to marks | `reach.nvim` |
+| `s` / `S` | Flash jump / Treesitter jump | `flash.nvim` |
+| `<C-\>` / `<leader>'` | Toggle floating terminal | `toggleterm.nvim` |
+| `<leader>cL` | Compile & run current file | `keymaps.lua` |
+| `<leader>jf` | Format current buffer | `conform.nvim` |
+| `<leader>cp` | Open color picker | `ccc.nvim` |
+| `<leader>mt` | Toggle rendered Markdown | `render-markdown.nvim` |
+| `<leader>ip` | Paste image from clipboard | `img-clip.nvim` |
+| `<leader>gl` / `<leader>gm` | Git graph / Bimagic Git Wizard | `gitgraph` / `bimagic` |
+| `<leader>z` / `<leader>Z` | Zen mode / Zoom mode | `snacks.nvim` |
+| `<leader>uu` / `<leader>cx` | UndoTree / Treesitter Context | `undotree` / `ts-context` |
 
-| Key          | Action                            |
-| ------------ | --------------------------------- |
-| `<leader>ff` | Find files                        |
-| `<leader>fg` | Live grep                         |
-| `<leader>fb` | List open buffers                 |
-| `<leader>fr` | Recent files                      |
-| `<leader>fh` | Help tags                         |
-| `<leader>-`  | Open Yazi in current file context |
-| `<leader>cw` | Open Yazi in working directory    |
-| `<C-\\>`     | Toggle floating terminal          |
-| `<leader>'`  | Open floating terminal            |
-| `<leader>cL` | Run current file                  |
-| `<leader>jf` | Format current buffer             |
-| `<leader>ip` | Paste image from clipboard        |
-| `<leader>mt` | Toggle rendered Markdown          |
-| `<leader>gl` | Open git graph                    |
-| `<leader>gm` | Open Bimagic git helper           |
-| `<leader>rb` | Reach open buffers                |
-| `<leader>rm` | Reach marks                       |
-| `<leader>uu` | Toggle UndoTree                   |
-| `<leader>cx` | Toggle Treesitter context         |
+---
 
-## Notes
+## Requirements
 
-- Transparency is handled by your terminal or compositor, not by Neovim alone.
-- `image.nvim` is configured with the Kitty backend, so inline image rendering works best in Kitty.
-- The config disables some built-in runtime plugins for a leaner startup path.
-- `package.json` writes currently trigger `npm install` through an autocmd.
+| Tier | Tools |
+| :--- | :--- |
+| **Required** | `neovim` (`0.10+`, tested on `0.13`), `git`, `ripgrep`, a Nerd Font (`otf-monaspace-nerd` recommended) |
+| **Recommended** | `matugen`, `kitty` (for `image.nvim` & translucency), `fd`, `gcc`/`clang`, `make`, `wl-clipboard`/`xclip` |
+| **Optional Tooling** | `fyzenor`, `bimagic`, `node`, `python3`, `go`, `rustc`, `nasm`, `java`, `stylua`, `clang-format`, `prettier`, `black`, `isort`, `shfmt` |
 
-## License
+---
 
-This repository currently ships with the Apache 2.0 license. See [LICENSE](./LICENSE).
+## Installation
+
+</div>
+
+```bash
+mv ~/.config/nvim ~/.config/nvim.bak
+git clone -b arch https://github.com/Bimbok/nvim ~/.config/nvim
+nvim
+```
+
+<div align="center">
+
+*On first launch, `lazy.nvim` installs all plugins automatically. If `colors/matugen.lua` hasn't been generated yet, Neovim safely falls back to `tokyonight` until Matugen runs.*
+
+---
+
+## Notes & License
+
+Transparency and background blur are handled by your terminal/compositor (configured for **Kitty** + **Hyprland**).
+Saving `package.json` automatically runs `npm install` via `ReactConfig` in `lua/config/autocmds.lua`.
+
+Licensed under **Apache 2.0** — see [LICENSE](./LICENSE).
+
+</div>
