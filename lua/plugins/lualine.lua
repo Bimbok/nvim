@@ -24,7 +24,8 @@ return {
       options = {
         theme = "auto",
         globalstatus = vim.o.laststatus == 3,
-        component_separators = { left = "", right = "" }, -- rounded separator
+        -- component_separators = { left = "", right = "" }, -- rounded separator
+        component_separators = { left = "│", right = "│" },
         section_separators = { left = "", right = "" },
         disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter", "snacks_dashboard" } },
       },
@@ -34,7 +35,7 @@ return {
 
         lualine_c = {
           vim.tbl_extend("force", LazyVim.lualine.root_dir(), {
-            separator = { left = "" },
+            -- separator = { left = "" },
             padding = { left = 1, right = 1 },
           }),
           {
@@ -57,11 +58,11 @@ return {
         lualine_x = {
           Snacks.profiler.status(),
           -- stylua: ignore
-          {
-            function() return require("noice").api.status.command.get() end,
-            cond = function() return package.loaded["noice"] and require("noice").api.status.command.has() end,
-            color = function() return { fg = Snacks.util.color("Statement") } end,
-          },
+          -- {
+          --   function() return require("noice").api.status.command.get() end,
+          --   cond = function() return package.loaded["noice"] and require("noice").api.status.command.has() end,
+          --   color = function() return { fg = Snacks.util.color("Statement") } end,
+          -- },
           -- stylua: ignore
           {
             function() return require("noice").api.status.mode.get() end,
@@ -134,7 +135,7 @@ return {
         cond = function()
           return vim.b.trouble_lualine ~= false and symbols.has()
         end,
-        separator = { right = "" },
+        -- separator = { right = "" },
         padding = { left = 1, right = 1 },
       })
     end
