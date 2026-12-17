@@ -363,7 +363,8 @@ return {
       smear_between_neighbor_lines = true,
       scroll_buffer_space = true,
 
-      cursor_color = "#fabd2f",
+      -- cursor_color = "#fabd2f",
+      cursor_color = (_G.matugen_palette and _G.matugen_palette.primary) or "#ffb4ab",
       stiffness = 0.4,
       trailing_stiffness = 0.15,
       trailing_exponent = 0.1,
@@ -374,7 +375,8 @@ return {
       hide_target_hack = true,
 
       legacy_computing_symbols_support = true,
-      transparent_bg_fallback_color = "#282828",
+      -- transparent_bg_fallback_color = "#282828",
+      transparent_bg_fallback_color = (_G.matugen_palette and _G.matugen_palette.surface_low) or "#231918",
     },
   },
   {

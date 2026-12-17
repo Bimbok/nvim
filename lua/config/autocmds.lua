@@ -18,3 +18,22 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   end,
   group = group,
 })
+
+local matugen_group = vim.api.nvim_create_augroup("MatugenReload", { clear = true })
+
+vim.api.nvim_create_autocmd("Signal", {
+  pattern = "SIGUSR1",
+  group = matugen_group,
+  callback = function()
+    vim.schedule(function()
+      if vim.fn.filereadable(vim.fn.stdpath("config") .. "/colors/matugen.lua") == 1 then
+        vim.cmd.colorscheme("matugen")
+        package.loaded["lualine.themes.matugen"] = nil
+        local ok, lualine = pcall(require, "lualine")
+        if ok then
+          lualine.setup(lualine.get_config())
+        end
+      end
+    end)
+  end,
+})

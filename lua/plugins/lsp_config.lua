@@ -66,7 +66,8 @@ return {
     opts = {
       filetypes = { "markdown", "rmd", "org" },
       theme = "dark",
-      foreground_color = "#ebdbb2",
+      -- foreground_color = "#ebdbb2",
+      foreground_color = (_G.matugen_palette and _G.matugen_palette.fg) or "#f1dedc",
     },
   },
   -- 1. The Viewer (Adds alignment and borders)

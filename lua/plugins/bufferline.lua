@@ -16,7 +16,8 @@ return {
   opts = {
     options = {
       mode = "buffers",
-      separator_style = "slope",
+      -- separator_style = "slope",
+      separator_style = "thin",
       indicator = {
         style = "icon",
         icon = "▎",
