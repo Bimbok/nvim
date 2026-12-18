@@ -40,7 +40,7 @@
 
 ## Matugen & Live Theme Reloading
 
-Instead of a static colorscheme, Matugen writes `colors/matugen.lua` using the [InioX/matugen-themes](https://github.com/InioX/matugen-themes) native Lua workflow with HSL vivid tuning and transparent UI overrides. Whenever your wallpaper changes, `pkill -SIGUSR1 nvim` triggers the `MatugenReload` autocmd in `lua/config/autocmds.lua` to reload `colorscheme matugen`, refresh `lualine`, and sync `smear-cursor` live without restarting Neovim.
+Instead of a static colorscheme, [Bimbok/matugen](https://github.com/Bimbok/matugen) writes `colors/matugen.lua` using the [InioX/matugen-themes](https://github.com/InioX/matugen-themes) native Lua workflow with HSL vivid tuning and transparent UI overrides. Whenever your wallpaper changes, `pkill -SIGUSR1 nvim` triggers the `MatugenReload` autocmd in `lua/config/autocmds.lua` to reload `colorscheme matugen`, refresh `lualine`, and sync `smear-cursor` live without restarting Neovim.
 
 </div>
 
@@ -156,6 +156,21 @@ nvim
 <div align="center">
 
 *On first launch, `lazy.nvim` installs all plugins automatically. If `colors/matugen.lua` hasn't been generated yet, Neovim safely falls back to `tokyonight` until Matugen runs.*
+
+---
+
+## Ecosystem
+
+| Component | Role | Repository |
+| :---: | :---: | :---: |
+| **matugen** | Generates `colors/matugen.lua` and triggers live `SIGUSR1` reloads | [Bimbok/matugen](https://github.com/Bimbok/matugen) |
+| **hypr** | Native Hyprland Lua configuration | [Bimbok/hypr](https://github.com/Bimbok/hypr) |
+| **kitty** | Wayland terminal providing transparency and Kitty Graphics | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
+| **tmux** | Terminal multiplexer with Vim-style navigation | [Bimbok/tmux](https://github.com/Bimbok/tmux) |
+| **fish** | Default shell using Neovim as local `$EDITOR` | [Bimbok/fish](https://github.com/Bimbok/fish) |
+| **fyzenor** | Integrated terminal file manager (`<leader>-` / `<leader>cw`) | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
+| **fastfetch** | System overview presets | [Bimbok/fastfetch](https://github.com/Bimbok/fastfetch) |
+| **mpv** | Wayland media player configuration | [Bimbok/mpv](https://github.com/Bimbok/mpv) |
 
 ---
 
