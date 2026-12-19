@@ -115,7 +115,7 @@ return {
           },
         },
       },
-      extensions = { "neo-tree", "lazy", "fzf" },
+      extensions = { "lazy", "fzf" },
     }
 
     -- do not add trouble symbols if aerial is enabled

@@ -82,39 +82,39 @@ local function blend(fg_hex, bg_hex, alpha)
 end
 
 local p = {
-  bg = "#0f1513",
-  bg_alt = "#090f0d",
-  surface_low = "#171d1b",
-  surface = "#1b211f",
-  surface_high = "#252b29",
-  surface_highest = "#303634",
-  fg = "#dee4e0",
-  fg_muted = "#bfc9c4",
-  outline = "#89938e",
-  outline_variant = "#3f4945",
-  primary = "#86d6bf",
-  on_primary = "#00382d",
-  primary_container = "#005142",
-  on_primary_container = "#a2f2da",
-  secondary = "#b2ccc2",
-  on_secondary = "#1d352e",
-  secondary_container = "#344c44",
-  on_secondary_container = "#cde9de",
-  tertiary = "#a9cbe3",
-  on_tertiary = "#0f3447",
-  tertiary_container = "#294a5e",
-  on_tertiary_container = "#c5e7ff",
-  red = vivid("#ffb4a4", 0.67, 0.85),
-  maroon = vivid("#ffb4a3", 0.69, 0.80),
-  orange = vivid("#f0be6d", 0.68, 0.86),
+  bg = "#111318",
+  bg_alt = "#0c0e13",
+  surface_low = "#191c20",
+  surface = "#1d2024",
+  surface_high = "#282a2f",
+  surface_highest = "#32353a",
+  fg = "#e1e2e9",
+  fg_muted = "#c3c6cf",
+  outline = "#8d9199",
+  outline_variant = "#43474e",
+  primary = "#a6c8ff",
+  on_primary = "#00315e",
+  primary_container = "#224876",
+  on_primary_container = "#d4e3ff",
+  secondary = "#bcc7dc",
+  on_secondary = "#273141",
+  secondary_container = "#3d4758",
+  on_secondary_container = "#d8e3f8",
+  tertiary = "#dabde2",
+  on_tertiary = "#3d2946",
+  tertiary_container = "#553f5d",
+  on_tertiary_container = "#f7d8ff",
+  red = vivid("#ffb1c7", 0.67, 0.85),
+  maroon = vivid("#ffb1c5", 0.69, 0.80),
+  orange = vivid("#ffb68f", 0.68, 0.86),
   yellow = vivid("#dbc66e", 0.72, 0.85),
   green = vivid("#9bd4a1", 0.69, 0.75),
-  mint = vivid("#8ad6b8", 0.68, 0.70),
-  teal = vivid("#80d5cf", 0.70, 0.78),
-  sky = vivid("#86d1ea", 0.73, 0.80),
-  blue = vivid("#8dcff2", 0.72, 0.82),
+  mint = vivid("#84d6c2", 0.68, 0.70),
+  teal = vivid("#87d1eb", 0.70, 0.78),
+  sky = vivid("#9bcbfa", 0.73, 0.80),
+  blue = vivid("#a0cafd", 0.72, 0.82),
   purple = vivid("#d8bafa", 0.72, 0.80),
-  lavender = vivid("#aac7ff", 0.76, 0.78),
+  lavender = vivid("#b0c6ff", 0.76, 0.78),
   pink = vivid("#e6b6f1", 0.72, 0.82),
 }
 
@@ -498,17 +498,17 @@ vim.g.terminal_color_5 = p.purple
 vim.g.terminal_color_6 = p.teal
 vim.g.terminal_color_7 = p.fg
 vim.g.terminal_color_8 = p.outline_variant
-vim.g.terminal_color_9 = "#ffded7"
+vim.g.terminal_color_9 = "#ffe4ec"
 vim.g.terminal_color_10 = "#bfe3c3"
 vim.g.terminal_color_11 = "#e5d697"
-vim.g.terminal_color_12 = "#bbe2f7"
+vim.g.terminal_color_12 = "#d2e6fe"
 vim.g.terminal_color_13 = "#f3eafd"
-vim.g.terminal_color_14 = "#a6e2dd"
+vim.g.terminal_color_14 = "#b3e2f2"
 vim.g.terminal_color_15 = p.fg
 
 -- Sync dynamic plugin options if already loaded
-local ok_smear, smear = pcall(require, "smear_cursor")
-if ok_smear and type(smear.setup) == "function" then
+local smear = package.loaded["smear_cursor"]
+if smear and type(smear.setup) == "function" then
   pcall(smear.setup, {
     cursor_color = p.primary,
     transparent_bg_fallback_color = p.surface_low,

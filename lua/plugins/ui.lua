@@ -7,8 +7,13 @@ return {
       {
         "<leader>jf",
         function()
-          require("conform").format({ async = true, lsp_fallback = true, timeout_ms = 1000 })
-          vim.notify("Formatted", vim.log.levels.INFO)
+          require("conform").format({ async = true, lsp_fallback = true, timeout_ms = 1000 }, function(err, did_edit)
+            if err then
+              vim.notify("Format failed: " .. tostring(err), vim.log.levels.ERROR)
+            elseif did_edit then
+              vim.notify("Formatted", vim.log.levels.INFO)
+            end
+          end)
         end,
         mode = "n",
         desc = "Manual format",
@@ -19,7 +24,7 @@ return {
         lua = { "stylua" },
         c = { "clang-format" },
         cpp = { "clang-format" },
-        python = { "isort", "black" },
+        python = { "isort", "ruff_format" },
         sh = { "shfmt" },
         bash = { "shfmt" },
         javascript = { "prettier" },
@@ -66,25 +71,9 @@ return {
     },
   },
   {
-    "karb94/neoscroll.nvim",
-    event = "VeryLazy",
-    config = function()
-      require("neoscroll").setup({
-        mappings = { "<C-u>", "<C-d>", "<C-b>", "<C-f>", "<C-y>", "<C-e>", "zt", "zz", "zb" },
-        easing_function = "quintic",
-        hide_cursor = true,
-        stop_eof = true,
-        respect_scrolloff = true,
-        cursor_scrolls_alone = true,
-      })
-    end,
-  },
-
-  {
     "folke/noice.nvim",
     dependencies = {
       "MunifTanjim/nui.nvim",
-      "rcarriga/nvim-notify",
     },
     event = "VeryLazy",
     config = function()
@@ -92,14 +81,7 @@ return {
         lsp = {
           progress = { enabled = true },
           signature = {
-            enabled = true,
-            auto_open = {
-              enabled = true,
-              trigger = true,
-              luasnip = true,
-              throttle = 50,
-            },
-            view = "hover", -- use the same view as hover for signatures
+            enabled = false,
           },
           hover = {
             enabled = true,
@@ -107,7 +89,7 @@ return {
           },
         },
         messages = { enabled = true },
-        notify = { enabled = true },
+        notify = { enabled = false },
         views = {
           hover = {
             border = {
@@ -157,46 +139,44 @@ return {
   },
 
   {
-    {
-      "akinsho/toggleterm.nvim",
-      version = "*",
-      keys = {
-        { "<leader>'", "<cmd>ToggleTerm direction=float<cr>", desc = "Toggle floating terminal" },
-        { "<c-\\>", "<cmd>ToggleTerm<cr>", mode = { "n", "t" }, desc = "Toggle terminal" },
-      },
-      opts = {
-        size = 20,
-        open_mapping = [[<c-\>]],
-        shade_filetypes = {},
-        shade_terminals = true,
-        shading_factor = 2,
-        start_in_insert = true,
-        persist_size = true,
-        direction = "float",
-        float_opts = {
-          border = "rounded",
-          winblend = 0,
-          winhighlight = {
-            Normal = "NormalFloat",
-            NormalFloat = "NormalFloat",
-            FloatBorder = "FloatBorder",
-          },
-          width = function()
-            return math.floor(vim.o.columns * 0.92)
-          end,
-          height = function()
-            return math.floor(vim.o.lines * 0.82)
-          end,
+    "akinsho/toggleterm.nvim",
+    version = "*",
+    keys = {
+      { "<leader>'", "<cmd>ToggleTerm direction=float<cr>", desc = "Toggle floating terminal" },
+      { "<c-\\>", "<cmd>ToggleTerm<cr>", mode = { "n", "t" }, desc = "Toggle terminal" },
+    },
+    opts = {
+      size = 20,
+      open_mapping = [[<c-\>]],
+      shade_filetypes = {},
+      shade_terminals = true,
+      shading_factor = 2,
+      start_in_insert = true,
+      persist_size = true,
+      direction = "float",
+      float_opts = {
+        border = "rounded",
+        winblend = 0,
+        winhighlight = {
+          Normal = "NormalFloat",
+          NormalFloat = "NormalFloat",
+          FloatBorder = "FloatBorder",
         },
+        width = function()
+          return math.floor(vim.o.columns * 0.92)
+        end,
+        height = function()
+          return math.floor(vim.o.lines * 0.82)
+        end,
       },
     },
   },
   {
     "pocco81/auto-save.nvim",
     event = "LazyFile",
-    trigger_event = { "InsertLeave", "FocusLost", "TextChanged" },
     opts = {
       enabled = true,
+      trigger_events = { "InsertLeave", "FocusLost", "TextChanged" },
       execution_message = {
         message = function()
           return ("AutoSave: saved at " .. vim.fn.strftime("%H:%M:%S"))
@@ -208,11 +188,15 @@ return {
       condition = function(buf)
         local fn = vim.fn
         local utils = require("auto-save.utils.data")
-
-        if fn.getbufvar(buf, "&modifiable") == 1 and utils.not_in(fn.getbufvar(buf, "&filetype"), {}) then
-          return true -- met condition(s), can save
+        local filename = fn.fnamemodify(fn.bufname(buf), ":t")
+        if filename == "package.json" then
+          return false
         end
-        return false -- can't save
+        local excluded_ft = { "gitcommit", "TelescopePrompt", "snacks_dashboard", "snacks_picker_input" }
+        if fn.getbufvar(buf, "&modifiable") == 1 and utils.not_in(fn.getbufvar(buf, "&filetype"), excluded_ft) then
+          return true
+        end
+        return false
       end,
     },
   },
@@ -227,20 +211,8 @@ return {
         delay = 500, -- Wait 500ms before showing blame
         ignore_whitespace = false,
       },
-      -- This formats the text just like you described
-      current_line_blame_formatter = " <author>, <author_time:%R> • <summary:-(40)>",
+      current_line_blame_formatter = " <author>, <author_time:%R> - <summary>",
     },
-  },
-  {
-    "norcalli/nvim-colorizer.lua",
-    event = { "BufReadPre", "BufNewFile" },
-    config = function()
-      require("colorizer").setup({ "*" }, {
-        css = true,
-        tailwind = true,
-        mode = "background",
-      })
-    end,
   },
 
   {
@@ -358,26 +330,27 @@ return {
     "sphamba/smear-cursor.nvim",
     event = "VeryLazy",
 
-    opts = {
-      smear_between_buffers = true,
-      smear_between_neighbor_lines = true,
-      scroll_buffer_space = true,
+    opts = function()
+      local p = _G.matugen_palette or {}
+      return {
+        smear_between_buffers = true,
+        smear_between_neighbor_lines = true,
+        scroll_buffer_space = true,
 
-      -- cursor_color = "#fabd2f",
-      cursor_color = (_G.matugen_palette and _G.matugen_palette.primary) or "#ffb4ab",
-      stiffness = 0.4,
-      trailing_stiffness = 0.15,
-      trailing_exponent = 0.1,
-      matrix_pixel_threshold = 0.5,
-      distance_stop_animating = 0.1,
-      gamma = 0.8,
+        cursor_color = p.primary or "#ffb4ab",
+        stiffness = 0.4,
+        trailing_stiffness = 0.15,
+        trailing_exponent = 0.1,
+        matrix_pixel_threshold = 0.5,
+        distance_stop_animating = 0.1,
+        gamma = 0.8,
 
-      hide_target_hack = true,
+        hide_target_hack = true,
 
-      legacy_computing_symbols_support = true,
-      -- transparent_bg_fallback_color = "#282828",
-      transparent_bg_fallback_color = (_G.matugen_palette and _G.matugen_palette.surface_low) or "#231918",
-    },
+        legacy_computing_symbols_support = true,
+        transparent_bg_fallback_color = p.surface_low or "#231918",
+      }
+    end,
   },
   {
     "folke/snacks.nvim",
@@ -480,12 +453,6 @@ return {
     event = "LazyFile",
     dependencies = {
       "MunifTanjim/nui.nvim",
-      {
-        "rcarriga/nvim-notify",
-        config = function()
-          vim.notify = require("notify")
-        end,
-      },
     },
     opts = {
       max_count = 5,
@@ -494,7 +461,7 @@ return {
       allow_different_key = true,
       hint = true,
       notification = true,
-      disable_mouse = true,
+      disable_mouse = false,
     },
   },
   {

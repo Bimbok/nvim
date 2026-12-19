@@ -2,15 +2,20 @@
 
 return {
   "nvim-telescope/telescope.nvim",
-  event = "VeryLazy",
+  cmd = "Telescope",
+  keys = {
+    { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find Files" },
+    { "<leader>fg", "<cmd>Telescope live_grep<cr>", desc = "Live Grep" },
+    { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Find Buffers" },
+    { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help Tags" },
+    { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent Files" },
+  },
   dependencies = {
     "nvim-lua/plenary.nvim",
-    "BurntSushi/ripgrep", -- make sure you install ripgrep externally
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make", cond = vim.fn.executable("make") == 1 },
   },
   config = function()
     local telescope = require("telescope")
-    local builtin = require("telescope.builtin")
 
     telescope.setup({
       defaults = {
@@ -69,15 +74,5 @@ return {
 
     -- Load fzf extension if available
     pcall(telescope.load_extension, "fzf")
-
-    -- Keymaps (LazyVim friendly)
-    local map = vim.keymap.set
-    local opts = { noremap = true, silent = true, desc = "Telescope: " }
-
-    map("n", "<leader>ff", builtin.find_files, vim.tbl_extend("force", opts, { desc = "Find Files" }))
-    map("n", "<leader>fg", builtin.live_grep, vim.tbl_extend("force", opts, { desc = "Live Grep" }))
-    map("n", "<leader>fb", builtin.buffers, vim.tbl_extend("force", opts, { desc = "Find Buffers" }))
-    map("n", "<leader>fh", builtin.help_tags, vim.tbl_extend("force", opts, { desc = "Help Tags" }))
-    map("n", "<leader>fr", builtin.oldfiles, vim.tbl_extend("force", opts, { desc = "Recent Files" }))
   end,
 }

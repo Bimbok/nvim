@@ -9,12 +9,24 @@
 
 local group = vim.api.nvim_create_augroup("ReactConfig", { clear = true })
 
--- Auto-install dependencies when package.json changes
+-- Auto-install dependencies asynchronously when package.json is explicitly saved
 vim.api.nvim_create_autocmd("BufWritePost", {
   pattern = "package.json",
-  callback = function()
-    vim.cmd("silent !npm install")
-    vim.notify("Dependencies installed!", vim.log.levels.INFO)
+  callback = function(ev)
+    if vim.fn.executable("npm") ~= 1 then
+      return
+    end
+    local dir = vim.fn.fnamemodify(ev.file, ":p:h")
+    vim.notify("Running npm install...", vim.log.levels.INFO)
+    vim.system({ "npm", "install" }, { cwd = dir }, function(res)
+      vim.schedule(function()
+        if res.code == 0 then
+          vim.notify("Dependencies installed!", vim.log.levels.INFO)
+        else
+          vim.notify("npm install failed (exit " .. res.code .. ")", vim.log.levels.ERROR)
+        end
+      end)
+    end)
   end,
   group = group,
 })

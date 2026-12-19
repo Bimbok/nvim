@@ -49,7 +49,6 @@ return {
         return vim.trim(ret)
       end,
       offsets = {
-        {},
         {
           filetype = "snacks_layout_box",
         },
@@ -66,7 +65,9 @@ return {
   config = function(_, opts)
     require("bufferline").setup(opts)
     -- Fix bufferline when restoring a session
+    local group = vim.api.nvim_create_augroup("BufferlineRefresh", { clear = true })
     vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete" }, {
+      group = group,
       callback = function()
         vim.schedule(function()
           pcall(nvim_bufferline)

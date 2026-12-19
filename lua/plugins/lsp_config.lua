@@ -63,12 +63,13 @@ return {
     },
     ft = { "markdown", "rmd", "org" },
     build = ":MdMath build",
-    opts = {
-      filetypes = { "markdown", "rmd", "org" },
-      theme = "dark",
-      -- foreground_color = "#ebdbb2",
-      foreground_color = (_G.matugen_palette and _G.matugen_palette.fg) or "#f1dedc",
-    },
+    opts = function()
+      return {
+        filetypes = { "markdown", "rmd", "org" },
+        theme = "dark",
+        foreground_color = (_G.matugen_palette and _G.matugen_palette.fg) or "#f1dedc",
+      }
+    end,
   },
   -- 1. The Viewer (Adds alignment and borders)
   {
@@ -84,10 +85,12 @@ return {
       local csvview = require("csvview")
       csvview.setup(opts)
       csvview.enable()
+      local group = vim.api.nvim_create_augroup("CsvViewAutoEnable", { clear = true })
       vim.api.nvim_create_autocmd("FileType", {
+        group = group,
         pattern = { "csv", "tsv" },
-        callback = function()
-          csvview.enable()
+        callback = function(ev)
+          csvview.enable(ev.buf)
         end,
       })
     end,

@@ -5,8 +5,8 @@
 **A wallpaper-adaptive, transparent [LazyVim](https://github.com/LazyVim/LazyVim) configuration powered by [Matugen](https://github.com/InioX/matugen), dynamic `SIGUSR1` hot-reloading, Monaspace typography, and lazy-loaded developer tooling.**
 
 [![Neovim](https://img.shields.io/badge/Neovim-0.13-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://neovim.io)
-[![Startup](https://img.shields.io/badge/Startup-24.18ms-bece7f?style=for-the-badge&logo=speedtest&logoColor=1a1110)](https://github.com/folke/lazy.nvim)
-[![Loaded on Start](https://img.shields.io/badge/Loaded_on_Start-4%2F65-a9c7ff?style=for-the-badge)](https://github.com/folke/lazy.nvim)
+[![Startup](https://img.shields.io/badge/Startup-22.04ms-bece7f?style=for-the-badge&logo=speedtest&logoColor=1a1110)](https://github.com/folke/lazy.nvim)
+[![Loaded on Start](https://img.shields.io/badge/Loaded_on_Start-3%2F61-a9c7ff?style=for-the-badge)](https://github.com/folke/lazy.nvim)
 [![Theme](https://img.shields.io/badge/Theme-Matugen_Dynamic-ffb4ab?style=for-the-badge)](https://github.com/InioX/matugen-themes)
 [![Base](https://img.shields.io/badge/Base-LazyVim-cba6f7?style=for-the-badge)](https://github.com/LazyVim/LazyVim)
 [![License](https://img.shields.io/badge/License-Apache_2.0-faba72?style=for-the-badge)](./LICENSE)
@@ -21,7 +21,7 @@
 
 <br />
 
-*`24.18ms` startup with `4/65` plugins loaded at launch — styled dynamically from the active desktop wallpaper.*
+*`22.04ms` startup with `3/61` plugins loaded at launch — styled dynamically from the active desktop wallpaper.*
 
 ---
 
@@ -40,7 +40,7 @@
 
 ## Matugen & Live Theme Reloading
 
-Instead of a static colorscheme, [Bimbok/matugen](https://github.com/Bimbok/matugen) writes `colors/matugen.lua` using the [InioX/matugen-themes](https://github.com/InioX/matugen-themes) native Lua workflow with HSL vivid tuning and transparent UI overrides. Whenever your wallpaper changes, `pkill -SIGUSR1 nvim` triggers the `MatugenReload` autocmd in `lua/config/autocmds.lua` to reload `colorscheme matugen`, refresh `lualine`, and sync `smear-cursor` live without restarting Neovim.
+Instead of a static colorscheme, [Bimbok/matugen](https://github.com/Bimbok/matugen) writes `colors/matugen.lua` using the [InioX/matugen-themes](https://github.com/InioX/matugen-themes) native Lua workflow with HSL vivid tuning and transparent UI overrides. Whenever your wallpaper changes, `pkill -SIGUSR1 nvim` triggers the `MatugenReload` autocmd in `lua/config/autocmds.lua` to reload `colorscheme matugen` and refresh `lualine` live without restarting Neovim (and updates `smear-cursor` only if it is already loaded via `package.loaded`).
 
 </div>
 
@@ -60,11 +60,11 @@ post_hook = 'pkill -SIGUSR1 nvim || true'
 
 ### UI & Motion
 
-`snacks.nvim` (`BIMBOK` dashboard, indent & scope guides, notifier, zen `<leader>z`, zoom `<leader>Z`) • `lualine.nvim` (custom `matugen` theme, rounded mode/clock pills) • `bufferline.nvim` (transparent `thin` tabs with LSP diagnostics) • `noice.nvim` • `neoscroll.nvim` • `smear-cursor.nvim` • `tiny-glimmer.nvim` • `hardtime.nvim` • `auto-save.nvim` • `nvim-treesitter-context` • `rainbow-delimiters.nvim`
+`snacks.nvim` (`BIMBOK` dashboard, indent & scope guides, smooth scroll, notifier, zen `<leader>z`, zoom `<leader>Z`) • `lualine.nvim` (custom `matugen` theme, rounded mode/clock pills) • `bufferline.nvim` (transparent `thin` tabs with LSP diagnostics) • `noice.nvim` • `smear-cursor.nvim` • `tiny-glimmer.nvim` • `hardtime.nvim` • `auto-save.nvim` • `nvim-treesitter-context` • `rainbow-delimiters.nvim`
 
 ### Editing, Languages & Media
 
-`blink.cmp` • `nvim-treesitter` (`main` branch, 30 parsers) • `nvim-lspconfig` (`lua_ls`, `bashls`, `fish_lsp`) • `conform.nvim` (manual format via `<leader>jf`) • `nvim-colorizer.lua` • `ccc.nvim` (`<leader>cp`) • `render-markdown.nvim` (`<leader>mt`) • `mdmath.nvim` • `csvview.nvim` & `rainbow_csv` • `image.nvim` (Kitty backend) • `img-clip.nvim` (`<leader>ip`) • `gitsigns.nvim` (inline blame) • `gitgraph.nvim` (`<leader>gl`) • `undotree` (`<leader>uu`) • `cord.nvim` • local `snippets/`
+`blink.cmp` • `nvim-treesitter` (`main` branch, 30 parsers) • `nvim-lspconfig` (`lua_ls`, `bashls`, `fish_lsp`) • `conform.nvim` (manual format via `<leader>jf`, async notification) • `ccc.nvim` (`<leader>cp`, built-in color highlighter) • `render-markdown.nvim` (`<leader>mt`) • `mdmath.nvim` • `csvview.nvim` & `rainbow_csv` • `image.nvim` (Kitty backend) • `img-clip.nvim` (`<leader>ip`) • `gitsigns.nvim` (inline blame) • `gitgraph.nvim` (`<leader>gl`) • `undotree` (`<leader>uu`) • `cord.nvim` • local `snippets/`
 
 ### Enabled LazyVim Extras & Imports
 
@@ -97,7 +97,7 @@ post_hook = 'pkill -SIGUSR1 nvim || true'
 │       ├── bimagic.lua             # Floating Bimagic Git Wizard (<leader>gm)
 │       ├── blink.lua               # blink.cmp completion & signature windows
 │       ├── bufferline.lua          # Transparent thin BufferLine setup
-│       ├── colorscheme.lua         # Active Matugen loader (+ commented Gruvbox/Everforest backups)
+│       ├── colorscheme.lua         # Active Matugen loader with tokyonight fallback
 │       ├── image.lua               # image.nvim (Kitty) & img-clip.nvim
 │       ├── lsp_config.lua          # render-markdown, mdmath, csvview, rainbow_csv, lspconfig
 │       ├── lualine.lua             # Pill-styled transparent statusline
@@ -139,7 +139,7 @@ post_hook = 'pkill -SIGUSR1 nvim || true'
 | :--- | :--- |
 | **Required** | `neovim` (`0.10+`, tested on `0.13`), `git`, `ripgrep`, a Nerd Font (`otf-monaspace-nerd` recommended) |
 | **Recommended** | `matugen`, `kitty` (for `image.nvim` & translucency), `fd`, `gcc`/`clang`, `make`, `wl-clipboard`/`xclip` |
-| **Optional Tooling** | `fyzenor`, `bimagic`, `node`, `python3`, `go`, `rustc`, `nasm`, `java`, `stylua`, `clang-format`, `prettier`, `black`, `isort`, `shfmt` |
+| **Optional Tooling** | `fyzenor`, `bimagic`, `node`, `python3`, `go`, `rustc`, `nasm`, `java`, `stylua`, `clang-format`, `ruff`, `isort`, `prettier`, `shfmt` |
 
 ---
 
@@ -177,7 +177,7 @@ nvim
 ## Notes & License
 
 Transparency and background blur are handled by your terminal/compositor (configured for **Kitty** + **Hyprland**).
-Saving `package.json` automatically runs `npm install` via `ReactConfig` in `lua/config/autocmds.lua`.
+Explicitly saving `package.json` runs `npm install` asynchronously in that file's directory via `ReactConfig` in `lua/config/autocmds.lua` (`package.json` is excluded from `auto-save.nvim`).
 
 Licensed under **Apache 2.0** — see [LICENSE](./LICENSE).
 
